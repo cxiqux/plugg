@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Sem nada de terceiros: só arquivos desta pasta e chamadas à API.
+      Local: aceita https e localhost. Na publicação, scripts/build.mjs restringe as conexões à origem da API (ver README.md).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://localhost:*; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Excluir sua conta · RecarPlug</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <img src="icone.png" alt="" width="40" height="40" />
+      <span class="marca">RecarPlug</span>
+    </header>
+
+    <main>
+      <h1>Excluir sua conta</h1>
+      <p class="lead">
+        Você pode excluir sua conta do app RecarPlug por aqui, sem instalar o app. Confirmamos com um código
+        enviado por SMS para o celular cadastrado. Essa ação não pode ser desfeita.
+      </p>
+
+      <section class="cartao">
+        <h2>Pelo app</h2>
+        <p>Abra o app e vá em <strong>Conta › Privacidade e segurança › Excluir conta</strong>.</p>
+      </section>
+
+      <section class="cartao">
+        <h2>O que acontece com seus dados</h2>
+        <h3>Apagamos na hora</h3>
+        <ul>
+          <li>Seu nome, e-mail, celular, senha, endereços e aparelhos. O acesso é encerrado em todos eles.</li>
+          <li>Seus cartões, que também são removidos no processador de pagamento.</li>
+        </ul>
+        <h3>Guardamos pelo prazo legal</h3>
+        <ul>
+          <li>Recibos, extrato e recargas, com o CPF ou CNPJ da nota e o modelo do veículo: 5 anos, por obrigação fiscal.</li>
+          <li>Chamados: 5 anos depois de fechados, para responder a reclamações.</li>
+          <li>Registros de acesso (data, hora e IP): 6 meses, como pede o Marco Civil da Internet.</li>
+          <li>O registro dos seus consentimentos: 5 anos.</li>
+        </ul>
+      </section>
+
+      <section class="aviso" aria-label="Antes de excluir">
+        <h2>Antes de excluir</h2>
+        <ul>
+          <li><strong>Saldo na carteira:</strong> peça o resgate antes, no app em Carteira › Resgatar saldo. Depois da exclusão a carteira é fechada.</li>
+          <li><strong>Recarga em andamento:</strong> encerre a recarga primeiro.</li>
+          <li><strong>Cópia dos dados:</strong> se quiser, peça no app em Conta › Privacidade e segurança › Exportar meus dados.</li>
+        </ul>
+      </section>
+
+      <section id="indisponivel" class="aviso" hidden>
+        <h2>Exclusão pela web indisponível no momento</h2>
+        <p>Por enquanto, exclua sua conta pelo app, em <strong>Conta › Privacidade e segurança › Excluir conta</strong>.</p>
+      </section>
+
+      <section id="fluxo" class="cartao" aria-live="polite">
+        <div id="erro" class="erro" role="alert" hidden></div>
+        <div id="info" class="info" role="status" hidden></div>
+
+        <form id="passo-celular" novalidate>
+          <h2>1. Celular cadastrado</h2>
+          <label for="celular">Celular com DDD</label>
+          <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" required />
+          <button type="submit" id="enviar">Enviar código</button>
+          <p id="suporte" class="pequeno" hidden>
+            Não tem mais acesso a esse celular? <a id="suporte-link" href="#" rel="noopener noreferrer"></a>
+          </p>
+        </form>
+
+        <form id="passo-codigo" novalidate hidden>
+          <h2>2. Confirme a exclusão</h2>
+          <p id="enviado-para" class="pequeno"></p>
+          <label for="codigo">Código de 6 dígitos</label>
+          <input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required />
+          <label for="palavra">Digite EXCLUIR para confirmar</label>
+          <input id="palavra" name="palavra" autocapitalize="characters" autocomplete="off" spellcheck="false" required />
+          <button type="submit" id="excluir" class="perigo">Excluir minha conta</button>
+          <div class="linha">
+            <button type="button" id="reenviar" class="link">Reenviar código</button>
+            <button type="button" id="trocar" class="link">Trocar celular</button>
+          </div>
+        </form>
+
+        <div id="feito" hidden>
+          <h2>Conta excluída</h2>
+          <p>Seus dados pessoais foram apagados. O que a lei pede para guardar fica pelo prazo informado acima.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a id="privacidade" href="#" rel="noopener noreferrer" hidden>Política de privacidade</a>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

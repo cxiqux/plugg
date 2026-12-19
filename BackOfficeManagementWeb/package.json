@@ -1,0 +1,21 @@
+{
+  "name": "recarplug-plataforma",
+  "private": true,
+  "description": "RECARPLUG · portal interno da plataforma (M4): clientes, atendimento, financeiro e marca da rede",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @plugga/platform-web",
+    "build": "npm run build -w @plugga/platform-web",
+    "start": "npm run start -w @plugga/platform-web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "e2e": "npm run e2e -w @plugga/platform-web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

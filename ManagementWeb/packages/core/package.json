@@ -1,0 +1,19 @@
+{
+  "name": "@plugga/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Núcleo compartilhado entre o web (M3) e o app (M2): tipos e rotas da ManagementAPI, cliente HTTP, erros, permissões, formatação e simulação de preço. Sem React.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vitest": "^5.1.1"
+  },
+  "sideEffects": false
+}

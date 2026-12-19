@@ -1,0 +1,189 @@
+/* Cores do app RecarPlug (AppMotorista/src/theme/tokens.ts). Fontes do sistema: nada baixado de terceiros. */
+:root {
+  --primaria: #c6f432;
+  --tinta: #121212;
+  --papel: #f5f5f0;
+  --superficie: #ffffff;
+  --linha: #e4e4dc;
+  --ardosia: #3d3d3d;
+  --apagado: #6b6b66;
+  --perigo: #b42318;
+  --perigo-fundo: #fde8e6;
+  --aviso: #9a5b00;
+  --aviso-fundo: #fff2d6;
+  --sucesso: #16794a;
+  --sucesso-fundo: #e3f4ea;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--tinta);
+  color: #fff;
+}
+.topo img {
+  border-radius: 10px;
+}
+.marca {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 8px 0 8px;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--apagado);
+  margin: 16px 0 6px;
+}
+.lead {
+  color: var(--ardosia);
+  margin: 0 0 20px;
+}
+ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ardosia);
+}
+li + li {
+  margin-top: 6px;
+}
+
+.cartao,
+.aviso {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.aviso {
+  background: var(--aviso-fundo);
+  border-color: #f0dcae;
+}
+.aviso h2 {
+  color: var(--aviso);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 14px 0 6px;
+}
+input {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+}
+input:focus {
+  outline: 3px solid var(--primaria);
+  outline-offset: 1px;
+  border-color: var(--tinta);
+}
+#codigo {
+  letter-spacing: 6px;
+  font-size: 20px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button[type='submit'] {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 600;
+}
+button.perigo {
+  background: var(--perigo);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--tinta);
+  text-decoration: underline;
+}
+.linha {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.erro,
+.info {
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.erro {
+  background: var(--perigo-fundo);
+  color: var(--perigo);
+}
+.info {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.pequeno {
+  font-size: 14px;
+  color: var(--apagado);
+  margin: 12px 0 0;
+}
+a {
+  color: var(--tinta);
+}
+
+#feito h2 {
+  color: var(--sucesso);
+}
+
+footer {
+  text-align: center;
+  padding: 0 20px 32px;
+  font-size: 14px;
+}

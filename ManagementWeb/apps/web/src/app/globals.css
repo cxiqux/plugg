@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * Tema escuro do protótipo "web" do estúdio (M3): tinta #121212, cartão #1A1A1A, linha #2C2C2C,
+ * papel #F5F5F0 no texto, névoa #8F8F86 e lima. Os nomes seguem o uso: --paper é o fundo da
+ * página, --surface o do cartão e --ink o texto. --night é o texto sobre cor clara (lima, tons).
+ */
+:root {
+  color-scheme: dark;
+  --brand: #c6f432;
+  --brand-ink: #121212;
+  --night: #121212;
+  --ink: #f5f5f0;
+  --ink-soft: #e7e7e0;
+  --paper: #121212;
+  --surface: #1a1a1a;
+  --line: #2c2c2c;
+  --line-strong: #3d3d3d;
+  --slate: #c9c9c1;
+  --muted: #8f8f86;
+  --faint: #6b6b66;
+  --success: #c6f432;
+  --success-bg: rgba(198, 244, 50, 0.12);
+  --warning: #f2b544;
+  --warning-bg: rgba(242, 181, 68, 0.14);
+  --danger: #ff7a6b;
+  --danger-bg: rgba(255, 122, 107, 0.14);
+  --info: #8fb3ff;
+  --info-bg: rgba(143, 179, 255, 0.14);
+  --accent: #b79cff;
+  --accent-bg: rgba(183, 156, 255, 0.14);
+  --pix: #32bcad;
+}
+
+/* Fundo claro: a folha de QR (na tela e impressa). */
+.theme-light {
+  color-scheme: light;
+  --night: #121212;
+  --ink: #121212;
+  --ink-soft: #1e1e1c;
+  --paper: #f5f5f0;
+  --surface: #ffffff;
+  --line: #e4e4dc;
+  --line-strong: #d3d3c9;
+  --slate: #3d3d3d;
+  --muted: #6b6b66;
+  --faint: #9a9a93;
+  --success: #16794a;
+  --success-bg: #e3f4ea;
+  --warning: #9a5b00;
+  --warning-bg: #fff2d6;
+  --danger: #b42318;
+  --danger-bg: #fde8e6;
+  --info: #1d4ed8;
+  --info-bg: #e6edfd;
+  --accent: #6d28d9;
+  --accent-bg: #efe7fd;
+  color: var(--ink);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-slate: var(--slate);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Números de tabela alinhados. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Leaflet: o mapa fica abaixo dos diálogos. */
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-sans);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #121212;
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --line: #e4e4dc;
+    --line-strong: #d3d3c9;
+    --slate: #3d3d3d;
+    --muted: #6b6b66;
+    --faint: #9a9a93;
+  }
+  body {
+    background: #fff;
+  }
+}

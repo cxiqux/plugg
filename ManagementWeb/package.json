@@ -1,0 +1,21 @@
+{
+  "name": "recarplug-gestao",
+  "private": true,
+  "description": "RECARPLUG · front da gestão do operador: M3 (web) e M2 (app)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @plugga/web",
+    "build": "npm run build -w @plugga/web",
+    "start": "npm run start -w @plugga/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "e2e": "npm run e2e -w @plugga/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
